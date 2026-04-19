@@ -44,7 +44,7 @@
 
 | **ID** | **HU006 - Expiración de sesión** |
 |------|--------------------------------|
-| **Descripción** | **Yo como** sistema, **quiero** cerrar sesiones por inactividad **para** mejorar la seguridad del usuario. |
+| **Descripción** | **Yo como** usuario, **quiero** que se cierre mi sesion por inactividad despues de un tiempo **para** mejorar la seguridad del usuario. |
 | **Criterios de aceptación** | - El sistema detecta inactividad del usuario. <br> - Se define un tiempo máximo de inactividad. <br> - La sesión se cierra automáticamente. <br> - Se notifica al usuario cuando sea posible. |
 | **Mockup** | N/A |
 
