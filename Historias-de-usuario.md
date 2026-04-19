@@ -1,4 +1,4 @@
-# Historias de Usuario - Gestión de Usuarios
+# Gestión de Usuarios
 
 ---
 
@@ -66,7 +66,7 @@
 
 ---
 
-# Historias de Usuario - Gestión de Proyectos / Documentos
+# Gestión de Proyectos / Documentos
 
 ---
 
@@ -134,7 +134,7 @@
 
 ---
 
-# Historias de Usuario - Sistema de Plantillas Dinámicas
+# Sistema de Plantillas Dinámicas
 
 ---
 
@@ -202,7 +202,7 @@
 
 ---
 
-# Historias de Usuario - Editor Estructurado de Documentos
+# Editor Estructurado de Documentos
 
 ---
 
@@ -261,7 +261,7 @@
 | **Mockup** | N/A |
 
 ---
-# Historias de Usuario - Seguimiento del Progreso
+# Seguimiento del Progreso
 
 ---
 
@@ -304,7 +304,7 @@
 | **Mockup** | N/A |
 
 ---
-# Historias de Usuario - Asistencia con Inteligencia Artificial
+# Asistencia con Inteligencia Artificial
 
 ---
 
@@ -355,7 +355,7 @@
 | **Mockup** | N/A |
 
 ---
-# Historias de Usuario - Exportación de Documentos
+# Exportación de Documentos
 
 ---
 
@@ -406,7 +406,7 @@
 | **Mockup** | N/A |
 
 ---
-# Historias de Usuario - Gestión Administrativa
+# Gestión Administrativa
 
 ---
 
