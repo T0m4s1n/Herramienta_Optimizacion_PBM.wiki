@@ -64,7 +64,7 @@
 
 ---
 
-### 8. Gestión administrativa (opcional)
+### 8. Gestión administrativa
 - **RF034**: Gestión de usuarios  
 - **RF035**: Gestión de plantillas globales  
 - **RF036**: Visualización de estadísticas básicas del sistema  
