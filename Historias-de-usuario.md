@@ -301,7 +301,7 @@
 |------|--------------------------------|
 | **Descripción** | **Yo como** usuario, **quiero** un panel de seguimiento centralizado **para** visualizar el estado general de mi proyecto de forma clara. |
 | **Criterios de aceptación** | - El sistema muestra progreso global del documento. <br> - Se listan las secciones con su estado. <br> - Se visualizan alertas activas. <br> - El panel permite acceso rápido a cada sección. |
-| **Mockup** | N/A |
+| **Mockup** | N/A |a
 
 ---
 # Asistencia con Inteligencia Artificial
