@@ -1,4 +1,4 @@
-Vista de desplliege
+Vista de despliegue
 vista funcional
 vista de contexto
 vista de infromacion
