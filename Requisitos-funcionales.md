@@ -53,7 +53,6 @@
 - **RF028**: Validación del cumplimiento de lineamientos  
 - **RF029**: Recomendaciones de organización del contenido  
 
-> Nota: El sistema de IA no genera contenido automáticamente, solo asiste en la revisión estructural.
 
 ---
 
