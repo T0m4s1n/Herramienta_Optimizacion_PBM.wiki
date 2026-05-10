@@ -6,9 +6,7 @@
 |------|--------------------------------|
 | **Descripción** | **Yo como** usuario nuevo, **quiero** registrarme con mi correo electrónico y contraseña **para** acceder a la plataforma y crear proyectos. |
 | **Criterios de aceptación** | - El usuario debe ingresar un correo electrónico y una contraseña. <br> - El sistema debe validar el formato del correo electrónico. <br> - El sistema debe verificar que el correo no esté previamente registrado. <br> - La contraseña debe cumplir requisitos mínimos de seguridad (longitud, caracteres). <br> - El sistema debe almacenar los datos correctamente. <br> - Se debe mostrar un mensaje de registro exitoso. <br> - En caso de error, el sistema debe mostrar mensajes claros al usuario. |
-| **Mockup** | N/A |
-
----
+| **Mockup** | <img width="1914" height="985" alt="register" src="https://github.com/user-attachments/assets/a30bfe95-cfec-418c-a436-0c5c1508dfef" />|
 
 | **ID** | **HU002 - Inicio de sesión** |
 |------|--------------------------------|
