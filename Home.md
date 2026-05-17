@@ -78,4 +78,6 @@ Esta Wiki se utilizará como espacio para documentar los diferentes aspectos del
 - Proceso de desarrollo del software  
 - Guías de uso del sistema  
 
+- [Resultados de pruebas (ISO 29119)](Resultados-de-pruebas)
+
 La documentación será actualizada progresivamente conforme avance el desarrollo del proyecto.
