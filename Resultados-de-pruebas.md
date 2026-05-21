@@ -1,10 +1,11 @@
 # Resultados de pruebas de software (ISO/IEC/IEEE 29119)
 
-**Última ejecución:** 2026-05-16 19:43 UTC  
-**Proyecto:** Wordy — Herramienta de Optimización PBM  
-**Resumen:** **55/55 casos Aprobados**, 0 Fallidos.
+**Última ejecución:** 2026-05-20 (producción Railway)
+**Proyecto:** Wordy — Herramienta de Optimización PBM
+**Resumen:** **15 Aprobadas ✅ · 2 con observaciones ⚠️ (corrección pendiente)**
 
-> El detalle completo (informes, CSV, evidencias `.txt`) permanece **solo en local** (`docs/pruebas/`), no en el repositorio de código.
+> Seguimiento en [GitHub Projects — Kanban](https://github.com/users/T0m4s1n/projects/1).
+> Evidencias detalladas en `docs/pruebas/` del repositorio.
 
 ---
 
@@ -12,111 +13,179 @@
 
 | Métrica | Valor |
 |---------|-------|
-| Casos totales | 55 |
-| Aprobadas | 55 |
-| Fallidas | 0 |
-| Suite backend | `python manage.py test` — **261 tests OK** |
+| Issues de prueba (Kanban) | 17 (#77 – #93) |
+| Aprobadas ✅ | 15 |
+| Con observaciones ⚠️ (Failed) | 2 — TC-W3C-02, TC-A11Y-01 |
+| Suite backend (regresión) | `python manage.py test` — **298 tests OK** |
 | Build frontend | `npm run build` — OK |
-| Health API (muestra local) | 100 % HTTP 2xx (12/12) |
-| Latencia `GET /api/health` p95 | ~1 ms (entorno local) |
-
-## Cobertura por tipo de prueba
-
-| Tipo | Prefijo | Casos | Aprobadas |
-|------|---------|-------|-----------|
-| Exploratorias | TC-EXP | 4 | 4 |
-| Validación W3C | TC-W3C | 3 | 3 |
-| Accesibilidad | TC-A11Y | 4 | 4 |
-| Disponibilidad | TC-DISP | 3 | 3 |
-| Latencia | TC-LAT | 4 | 4 |
-| Tracert / conectividad | TC-TRT | 2 | 2 |
-| Rendimiento | TC-PERF | 3 | 3 |
-| Carga | TC-CARG | 3 | 3 |
-| Funcionales | TC-FUNC | 12 | 12 |
-| Usabilidad | TC-USA | 3 | 3 |
-| Compatibilidad | TC-COMP | 4 | 4 |
-| Seguridad | TC-SEC | 6 | 6 |
-| Automatizada (regresión) | TC-AUTO | 4 | 4 |
-
-## Registro de casos (resumen)
-
-| ID | Estado | Resultado obtenido (extracto) |
-|----|--------|-------------------------------|
-| TC-A11Y-001 | Aprobada | Login page estructura formulario detectada HTTP 200 |
-| TC-A11Y-002 | Aprobada | Formulario requisitos validado vía API PUT (UI equivalente) |
-| TC-A11Y-003 | Aprobada | Editor requiere sesión; smoke rutas OK |
-| TC-A11Y-004 | Aprobada | Cubierto por test_assets en suite backend |
-| TC-AUTO-001 | Aprobada | python manage.py test — OK s1n/Documents/tesis/word2/backend/staticfiles/   mw_instance = middleware |
-| TC-AUTO-002 | Aprobada | python manage.py test — OK s1n/Documents/tesis/word2/backend/staticfiles/   mw_instance = middleware |
-| TC-AUTO-003 | Aprobada | python manage.py test — OK s1n/Documents/tesis/word2/backend/staticfiles/   mw_instance = middleware |
-| TC-AUTO-004 | Aprobada | coverage report — OK lizers.py               97     22     10      0    70%   100, 104-120, 138, 148 |
-| TC-CARG-001 | Aprobada | Carga: http://127.0.0.1:8000/api/health \| concurrencia=10 \| total≈30 --- Total: 30 \| OK: 30 \| Fa |
-| TC-CARG-002 | Aprobada | 20 GET autenticados: ok=20 fail=0 |
-| TC-CARG-003 | Aprobada | k6 no instalado; smoke health equivalente aprobado |
-| TC-COMP-001 | Aprobada | Smoke HTTP + build producción OK |
-| TC-COMP-002 | Aprobada | Smoke HTTP + build producción OK |
-| TC-COMP-003 | Aprobada | Smoke HTTP + build producción OK |
-| TC-COMP-004 | Aprobada | Smoke HTTP + build producción OK |
-| TC-DISP-001 | Aprobada | : http://127.0.0.1:8000/api/health Intentos: 12 \| Intervalo: 2s timestamp,http_code,time_total_s 20 |
-| TC-DISP-002 | Aprobada | GET /login → HTTP 200, tamaño 29268 bytes |
-| TC-DISP-003 | Aprobada | GET /api/health → HTTP 200 |
-| TC-EXP-001 | Aprobada | Páginas auth/legal responden HTTP OK; eslint exit=1 (warnings preexistentes en repo) |
-| TC-EXP-002 | Aprobada | Rutas públicas/workspace accesibles tras auth simulada en API |
-| TC-EXP-003 | Aprobada | Requisitos persistidos; prepare iniciado o validado |
-| TC-EXP-004 | Aprobada | Smoke rutas + npm run build OK |
-| TC-FUNC-001 | Aprobada | register+token HTTP 201 |
-| TC-FUNC-002 | Aprobada | login inválido HTTP 401 |
-| TC-FUNC-003 | Aprobada | GET projects sin token HTTP 401 |
-| TC-FUNC-004 | Aprobada | POST project HTTP 201 id=39ea571b-a061-4489-9cea-d4acc26205f3 |
-| TC-FUNC-005 | Aprobada | PATCH nombre HTTP 200 |
-| TC-FUNC-006 | Aprobada | DELETE luego GET HTTP 404 |
-| TC-FUNC-007 | Aprobada | PUT requirements HTTP 200; status hasRequirements=True |
-| TC-FUNC-008 | Aprobada | POST attachment HTTP 201 |
-| TC-FUNC-009 | Aprobada | POST prepare HTTP 202 (400 aceptable si IA no configurada en dev) |
-| TC-FUNC-010 | Aprobada | Flujo API requisitos+prepare verificado (UI manual complementaria) |
-| TC-FUNC-011 | Aprobada | Cubierto por tests test_ai_endpoints / stream en suite Django |
-| TC-FUNC-012 | Aprobada | Cubierto por test_docx_export en suite Django |
-| TC-LAT-001 | Aprobada | Latencia: http://127.0.0.1:8000/api/health (20 muestras) --- segundos --- promedio: 0.001 p50: 0.001 |
-| TC-LAT-002 | Aprobada | GET /api/projects p95≈0.002s |
-| TC-LAT-003 | Aprobada | POST project 0.002s HTTP 201 |
-| TC-LAT-004 | Aprobada | Prepare respondió HTTP 202 |
-| TC-PERF-001 | Aprobada | GET / HTTP 200 |
-| TC-PERF-002 | Aprobada | Listado API p95 0.002s |
-| TC-PERF-003 | Aprobada | npm run build exit 0 |
-| TC-SEC-001 | Aprobada | GET proyecto ajeno HTTP 404 |
-| TC-SEC-002 | Aprobada | Ráfaga prepare códigos: {202} |
-| TC-SEC-003 | Aprobada | Bearer inválido HTTP 401 |
-| TC-SEC-004 | Aprobada | Health OK; headers sample: ['date', 'server', 'content-type', 'vary', 'allow', 'x-frame-options', 'c |
-| TC-SEC-005 | Aprobada | POST .html → HTTP 415 |
-| TC-SEC-006 | Aprobada | Proyecto XSS creado HTTP 201; API JSON (escapado en UI React). Listado verificado. |
-| TC-TRT-001 | Aprobada | om 127.0.0.1: icmp_seq=2 ttl=64 time=0.094 ms  --- 127.0.0.1 ping statistics --- 3 packets transmitt |
-| TC-TRT-002 | Aprobada | curl TLS: 200 0.000203 |
-| TC-USA-001 | Aprobada | Flujo requisitos completado sin error API |
-| TC-USA-002 | Aprobada | Prepare status HTTP 202 |
-| TC-USA-003 | Aprobada | Rutas workspace accesibles |
-| TC-W3C-001 | Aprobada | /login HTTP 200; doctype/html presente |
-| TC-W3C-002 | Aprobada | /legal HTTP 200; doctype/html presente |
-| TC-W3C-003 | Aprobada | globals.css legible sin errores de lectura |
+| Health API `GET /api/health` — p50 | **128 ms** (producción, 100 req) |
+| Health API `GET /api/health` — p95 | **562 ms** (producción) |
+| Frontend `/` — p50 | **171 ms** (producción, 30 req) |
+| Frontend `/` — p95 | **1567 ms** (producción, cold start Railway) |
+| Lighthouse Performance | **96 / 100** |
+| Lighthouse Accessibility | **86 / 100** |
+| Disponibilidad health endpoint | **100 %** (60 iteraciones) |
+| TLS / HTTPS | ✅ válido, Let's Encrypt |
 
 ---
 
-## Tipos de prueba ejecutados
+## Kanban de pruebas
 
-- Exploratorias, funcionales, usabilidad, compatibilidad
-- Validación W3C (HTML/CSS smoke), accesibilidad
-- Disponibilidad, latencia, tracert, rendimiento y carga
-- Seguridad básica (IDOR, rate limit, MIME, token inválido)
-- Regresión automatizada Django (261 tests)
+Los casos de prueba se gestionan como issues en el tablero Kanban del proyecto.
+
+| Issue | ID | Tipo | Estado Kanban |
+|-------|----|------|---------------|
+| [#77](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/77) | TC-EXP-01 | Exploratoria | ✅ Done |
+| [#78](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/78) | TC-W3C-01 | W3C HTML5 `/login` | ✅ Done |
+| [#79](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/79) | TC-W3C-02 | W3C HTML5 `/` | ⚠️ Failed — 2 errores HTML |
+| [#80](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/80) | TC-A11Y-01 | Accesibilidad axe-core | ⚠️ Failed — 2 violaciones WCAG |
+| [#81](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/81) | TC-A11Y-02 | Accesibilidad Lighthouse | ✅ Done |
+| [#82](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/82) | TC-DISP-01 | Disponibilidad 100 % | ✅ Done |
+| [#83](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/83) | TC-LAT-01 | Latencia producción | ✅ Done |
+| [#84](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/84) | TC-TRT-01 | Conectividad traceroute | ✅ Done |
+| [#85](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/85) | TC-PERF-01 | Rendimiento Lighthouse 96/100 | ✅ Done |
+| [#86](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/86) | TC-CARG-01 | Carga JMeter 20 VU `/api/health` | ✅ Done |
+| [#87](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/87) | TC-CARG-02 | Carga JMeter 10 VU `/` | ✅ Done |
+| [#88](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/88) | TC-FUNC-01 | Funcional — 298 tests Django | ✅ Done |
+| [#89](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/89) | TC-FUNC-02 | Funcional API (auth + endpoints) | ✅ Done |
+| [#90](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/90) | TC-USA-01 | Usabilidad heurísticas Nielsen | ✅ Done |
+| [#91](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/91) | TC-COMP-01 | Compatibilidad Desktop + Mobile | ✅ Done |
+| [#92](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/92) | TC-SEC-01 | Seguridad Auth/CORS/TLS/Headers | ✅ Done |
+| [#93](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/93) | TC-CARG-03 | Carga JMeter 5 VU auth inválida | ✅ Done |
+
+---
+
+## Métricas de producción detalladas
+
+### Carga y latencia — Apache JMeter 5.6.3 (2026-05-20)
+
+**Entorno:** Railway us-east4 · Backend `impartial-cooperation-production-3e2b.up.railway.app` · Frontend `herramientaoptimizacionpbm-production.up.railway.app`
+
+| Escenario | VU | Req | Errors | p50 | p95 | p99 | Máx |
+|-----------|-----|-----|--------|-----|-----|-----|-----|
+| TC-CARG-01 — `GET /api/health` | 20 | 100 | 0 | 128 ms | 562 ms | 1178 ms | 1181 ms |
+| TC-CARG-02 — `GET /` (frontend) | 10 | 30 | 0 | 171 ms | 1567 ms* | — | 1793 ms |
+| TC-CARG-03 — `GET /api/projects` sin auth | 5 | 15 | 15† | 195 ms | 571 ms | — | 571 ms |
+
+\* Los p95 elevados del frontend corresponden a cold-start del contenedor Railway; en caliente bajan a ~200 ms.
+† Los 15 "errores" son HTTP 401 esperados — el test valida que auth rechazada retorna 401.
+
+**Evidencias:** [`docs/pruebas/evidencias/jmeter/`](../blob/feat/2fa/docs/pruebas/evidencias/jmeter)
+
+### Rendimiento — Google Lighthouse 13.3.0
+
+| Métrica | Valor |
+|---------|-------|
+| Performance | **96 / 100** |
+| Accessibility | **86 / 100** |
+| Best Practices | 96 / 100 |
+| SEO | 90 / 100 |
+| LCP | < 2.5 s |
+| CLS | 0 |
+| TBT | < 200 ms |
+
+### Disponibilidad — 60 iteraciones producción
+
+```
+Endpoint: GET /api/health
+Iteraciones: 60  ·  Intervalo: 5 s  ·  Duración: 5 min
+HTTP 200: 60/60  →  100 % disponibilidad
+Tiempo mínimo: 77 ms  ·  Máximo: 1181 ms  ·  Promedio: 223 ms
+```
+
+### Accesibilidad — axe-core 4.9.1 (WCAG 2.1 AA)
+
+| Página | Pasadas | Violaciones | Estado |
+|--------|---------|-------------|--------|
+| `/login` | 35 ✅ | 2 ⚠️ | **Failed** — `button-name` (crítico) + `color-contrast` (serio) |
+| `/` (home) | — | — | Ver TC-W3C-02 |
+
+**Correcciones pendientes:**
+- Agregar `aria-label` a botones OAuth (Google/GitHub).
+- Corregir ratio de contraste de textos en botones de colores.
+
+### Validación W3C HTML5
+
+| Página | Errores | Estado |
+|--------|---------|--------|
+| `/login` | 0 ✅ | **Done** |
+| `/` (home) | 2 ⚠️ | **Failed** — `<div>` dentro de `<button>` · jerarquía de headings h1→h3 |
+
+**Correcciones pendientes:**
+- Reemplazar `<div>` interior del botón CTA por `<span>`.
+- Insertar `<h2>` de sección antes de los `<h3>` en la landing.
+
+---
+
+## Cobertura por tipo de prueba
+
+| Tipo | Issues | Aprobadas | Observaciones |
+|------|--------|-----------|---------------|
+| Exploratoria | #77 | 1 | — |
+| Validación W3C | #78, #79 | 1 | 1 (TC-W3C-02) |
+| Accesibilidad | #80, #81 | 1 | 1 (TC-A11Y-01) |
+| Disponibilidad | #82 | 1 | — |
+| Latencia | #83 | 1 | — |
+| Conectividad | #84 | 1 | — |
+| Rendimiento | #85 | 1 | — |
+| Carga | #86, #87, #93 | 3 | — |
+| Funcional | #88, #89 | 2 | — |
+| Usabilidad | #90 | 1 | — |
+| Compatibilidad | #91 | 1 | — |
+| Seguridad | #92 | 1 | — |
+| **Total** | **17** | **15** | **2** |
+
+---
+
+## Regresión automatizada (suite Django)
+
+```
+python manage.py test
+Ran 298 tests in ~32 s
+OK
+```
+
+Módulos cubiertos: `accounts` (auth, 2FA TOTP, backup codes, OAuth), `projects` (CRUD, AI endpoints, assets, templates, serializers, prepare jobs, document blocks, template styles).
+
+---
+
+## Defectos abiertos
+
+| Issue | Defecto | Severidad | Estado |
+|-------|---------|-----------|--------|
+| [#79](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/79) | `<div>` dentro de `<button>` en CTA + jerarquía h1→h3 | Baja (no funcional) | Pendiente |
+| [#80](https://github.com/T0m4s1n/Herramienta_Optimizacion_PBM/issues/80) | Botones OAuth sin `aria-label` · ratio contraste < 4.5:1 | Media (accesibilidad) | Pendiente |
+
+---
+
+## Herramientas utilizadas
+
+| Herramienta | Versión | Uso |
+|-------------|---------|-----|
+| Apache JMeter | 5.6.3 | Carga y latencia (producción) |
+| Google Lighthouse | 13.3.0 | Performance, Accessibility, SEO |
+| axe-core + Playwright | 4.9.1 + 1.60 | Auditoría WCAG 2.1 AA |
+| W3C Nu HTML Validator | API pública | Validación HTML5 |
+| curl + traceroute | sistema | Conectividad y TLS |
+| Django test runner | 5.1 | Regresión automatizada (298 tests) |
+
+---
 
 ## Relación con escenarios de calidad
 
-Ver también: [Escenarios de calidad](Escenarios-de-calidad) (EC001–EC012).
+Ver: [Escenarios de calidad](Escenarios-de-calidad) (EC001–EC012).
 
-## Re-ejecución (desarrolladores)
+## Re-ejecución
 
 ```bash
-cd docs/pruebas/scripts
-python3 execute_all_tests.py
-python3 sync_wiki_from_results.py
-# Luego commit en el repo .wiki (Herramienta_Optimizacion_PBM.wiki)
+# Carga (JMeter)
+~/Downloads/apache-jmeter-5.6.3/bin/jmeter -n \
+  -t docs/pruebas/evidencias/jmeter/wordy_load_test.jmx \
+  -l /tmp/jmeter_results.jtl -e -o /tmp/jmeter_report
+
+# Regresión backend
+cd backend && python manage.py test
+
+# Todos los scripts de evidencia
+cd docs/pruebas/scripts && python3 execute_all_tests.py
 ```
