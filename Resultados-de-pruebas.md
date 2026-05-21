@@ -35,7 +35,7 @@
 
 Plan de pruebas ejecutado contra producción Railway el 2026-05-20.
 
-![JMeter Dashboard — APDEX y Requests Summary](images/jmeter-dashboard.png)
+![JMeter Dashboard — APDEX y Requests Summary](https://gist.githubusercontent.com/T0m4s1n/0d5bd29ac72d262c17641af44e041a5a/raw/jmeter-dashboard.png)
 
 **Interpretación:**
 
@@ -50,7 +50,7 @@ Plan de pruebas ejecutado contra producción Railway el 2026-05-20.
 
 ### 1.2 Tabla de estadísticas detallada
 
-![JMeter Statistics — métricas por endpoint](images/jmeter-statistics.png)
+![JMeter Statistics — métricas por endpoint](https://gist.githubusercontent.com/T0m4s1n/0d5bd29ac72d262c17641af44e041a5a/raw/jmeter-statistics.png)
 
 **Datos extraídos de `statistics_2026-05-20.json`:**
 
@@ -65,7 +65,7 @@ Plan de pruebas ejecutado contra producción Railway el 2026-05-20.
 
 ### 1.3 Distribución de tiempos de respuesta
 
-![JMeter Response Time Percentiles](images/jmeter-response-times.png)
+![JMeter Response Time Percentiles](https://gist.githubusercontent.com/T0m4s1n/0d5bd29ac72d262c17641af44e041a5a/raw/jmeter-response-times.png)
 
 **Lectura del gráfico:**
 - Bajo p70 todos los endpoints están **< 500 ms** (rango cómodo para UX).
@@ -74,13 +74,13 @@ Plan de pruebas ejecutado contra producción Railway el 2026-05-20.
 
 ### 1.4 Errores detallados
 
-![JMeter Top 5 Errors by sampler](images/jmeter-errors-detail.png)
+![JMeter Top 5 Errors by sampler](https://gist.githubusercontent.com/T0m4s1n/0d5bd29ac72d262c17641af44e041a5a/raw/jmeter-errors-detail.png)
 
 Los únicos "errores" registrados son **15 × HTTP 401 Unauthorized**, todos del sampler `GET /api/projects sin auth` — comportamiento correcto y esperado para validar que la autenticación se rechaza.
 
 ### 1.5 Comportamiento sobre el tiempo
 
-![JMeter Response Times Over Time](images/jmeter-over-time.png)
+![JMeter Response Times Over Time](https://gist.githubusercontent.com/T0m4s1n/0d5bd29ac72d262c17641af44e041a5a/raw/jmeter-over-time.png)
 
 ### 1.6 Comando de ejecución
 
@@ -100,7 +100,7 @@ Los únicos "errores" registrados son **15 × HTTP 401 Unauthorized**, todos del
 
 ## 2. Kanban de pruebas y trazabilidad con historias de usuario
 
-![GitHub Projects — Kanban con 17 casos de prueba](images/gh-issues-list.png)
+![GitHub Projects — Kanban con 17 casos de prueba](https://gist.githubusercontent.com/T0m4s1n/0d5bd29ac72d262c17641af44e041a5a/raw/gh-issues-list.png)
 
 ### 2.1 Tabla de casos de prueba
 
@@ -128,9 +128,9 @@ Los únicos "errores" registrados son **15 × HTTP 401 Unauthorized**, todos del
 
 | Issue de prueba (vista en GitHub) |
 |---|
-| ![Issue TC-CARG-01 con tabla de métricas JMeter](images/gh-issue-jmeter.png) |
-| ![Issue TC-SEC-01 con detalle de cabeceras y CORS](images/gh-issue-security.png) |
-| ![Issue TC-FUNC-01 con salida del runner Django](images/gh-issue-funcional.png) |
+| ![Issue TC-CARG-01 con tabla de métricas JMeter](https://gist.githubusercontent.com/T0m4s1n/0d5bd29ac72d262c17641af44e041a5a/raw/gh-issue-jmeter.png) |
+| ![Issue TC-SEC-01 con detalle de cabeceras y CORS](https://gist.githubusercontent.com/T0m4s1n/0d5bd29ac72d262c17641af44e041a5a/raw/gh-issue-security.png) |
+| ![Issue TC-FUNC-01 con salida del runner Django](https://gist.githubusercontent.com/T0m4s1n/0d5bd29ac72d262c17641af44e041a5a/raw/gh-issue-funcional.png) |
 
 ---
 
@@ -191,9 +191,9 @@ Auditoría del 2026-05-20 sobre `feat/2fa @ 35f7128`.
 
 | Página | Desktop | Mobile |
 |--------|---------|--------|
-| Home `/` | ![Home desktop](images/app-home.png) | ![Home mobile](images/app-home-mobile.png) |
-| Login `/login` | ![Login desktop](images/app-login.png) | ![Login mobile](images/app-login-mobile.png) |
-| Register `/register` | ![Register desktop](images/app-register.png) | — |
+| Home `/` | ![Home desktop](https://gist.githubusercontent.com/T0m4s1n/0d5bd29ac72d262c17641af44e041a5a/raw/app-home.png) | ![Home mobile](https://gist.githubusercontent.com/T0m4s1n/0d5bd29ac72d262c17641af44e041a5a/raw/app-home-mobile.png) |
+| Login `/login` | ![Login desktop](https://gist.githubusercontent.com/T0m4s1n/0d5bd29ac72d262c17641af44e041a5a/raw/app-login.png) | ![Login mobile](https://gist.githubusercontent.com/T0m4s1n/0d5bd29ac72d262c17641af44e041a5a/raw/app-login-mobile.png) |
+| Register `/register` | ![Register desktop](https://gist.githubusercontent.com/T0m4s1n/0d5bd29ac72d262c17641af44e041a5a/raw/app-register.png) | — |
 
 URL producción: [https://herramientaoptimizacionpbm-production.up.railway.app](https://herramientaoptimizacionpbm-production.up.railway.app)
 
