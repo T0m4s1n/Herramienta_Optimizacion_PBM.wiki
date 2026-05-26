@@ -3,5 +3,4 @@ vista funcional
 vista de contexto
 vista de infromacion
 vista de desarrollo
--vista de desarrollo usuario
--vista de desarrollo admin
+[desarrollo](https://imgur.com/a/fsnWkK6)
