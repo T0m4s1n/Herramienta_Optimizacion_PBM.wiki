@@ -18,7 +18,7 @@
 
 [informacion](https://imgur.com/zQVSevw)
 
-## # vista de desarrollo
+## vista de desarrollo
 <img width="819" height="538" alt="desarrollo" src="https://github.com/user-attachments/assets/a72c8c20-3801-4516-b64a-fe1b974f5617" />
 
 [desarrollo](https://imgur.com/a/fsnWkK6)
