@@ -1,0 +1,61 @@
+flowchart TB
+    subgraph CLIENTES["«device» Clientes"]
+        PC["«device»<br>Dispositivo usuario<br>(PC / laptop)"]
+        MOV["«device»<br>Dispositivo móvil<br>(navegador)"]
+        REQ["Requisitos típicos:<br>Navegador moderno<br>(Chrome, Edge, Firefox)<br>Conexión a Internet"]
+    end
+
+    DNS["«node» DNS (Namecheap)<br>wordy.lat · www · api.wordy.lat<br>CNAME → ALB"]
+
+    subgraph CICD["«execution environment» GitHub Actions (push a develop)"]
+        GA["«component» deploy-aws.yml<br>tests → build → push ECR<br>→ migrate → cloudformation deploy"]
+    end
+
+    subgraph AWS["«execution environment» AWS us-east-1 — stack wordy-prod (production)"]
+        ACM["«artifact» Certificado ACM<br>wordy.lat · www · api"]
+        SM["«artifact» Secrets Manager<br>SECRET_KEY · AI_API_KEY · OAuth"]
+        ECR["«artifact» Amazon ECR<br>imágenes backend / frontend<br>que ejecuta ECS (tag = git SHA)"]
+        CW["«node» CloudWatch Logs<br>/ecs/wordy-prod/*"]
+        S3[("«database»<br>Amazon S3<br>bucket de media")]
+        subgraph VPC["«node» VPC 10.40.0.0/16 — 2 zonas de disponibilidad"]
+            ALB["«node» Application Load Balancer<br>:443 HTTPS (TLS 1.3 / 1.2)<br>:80 → 301 a HTTPS"]
+            subgraph FARGATE["«node» ECS Fargate — subredes públicas"]
+                subgraph SFE["«node» Servicio: frontend"]
+                    FEC["«component»<br>Next.js 16 standalone<br>(App Router + React 19)<br>node server.js · Puerto: 3000"]
+                end
+                subgraph SBE["«node» Servicio: backend"]
+                    BEC["«component»<br>Django 5.1 + DRF<br>Gunicorn gthread (2 × 4)<br>Puerto: 8000"]
+                    MOD["«component»<br>accounts · projects<br>Whitenoise estáticos<br>Jobs prepare (thread)"]
+                end
+                JOB["«component» Tareas one-off<br>migrate · db-import"]
+            end
+            subgraph PRIV["«node» Subredes privadas"]
+                RDS[("«database»<br>Amazon RDS<br>PostgreSQL 18")]
+            end
+        end
+    end
+
+    subgraph EXT["«node» Servicios externos (fuera de AWS)"]
+        IA["«component»<br>Proveedor IA<br>(DeepSeek · OpenAI-compatible API)"]
+        GO["Google OAuth"]
+        GH["GitHub OAuth"]
+        AC["Wikimedia · Kroki<br>Semantic Scholar / CrossRef"]
+    end
+
+    PC -->|"HTTPS"| ALB
+    MOV -->|"HTTPS"| ALB
+    CLIENTES -.->|"resolución DNS"| DNS
+    DNS -.->|"CNAME"| ALB
+    ACM -.->|"TLS"| ALB
+    ALB -->|"wordy.lat · www<br>HTTP :3000"| FEC
+    ALB -->|"api.wordy.lat<br>REST + SSE<br>Bearer session"| BEC
+    FEC -.->|"NEXT_PUBLIC_PBM_API_BASE<br>https://api.wordy.lat"| BEC
+    BEC --- MOD
+    BEC -->|"TCP 5432 · TLS<br>DB_HOST privado"| RDS
+    JOB -->|"TCP 5432"| RDS
+    BEC -->|"HTTPS S3 API<br>task role · VPC endpoint"| S3
+    SM -.->|"secretos al arrancar"| BEC
+    FARGATE -.->|"logs"| CW
+    GA -->|"OIDC · push"| ECR
+    GA -->|"run-task migrate"| JOB
+    BEC -->|"HTTPS<br>AI_API_URL · OAuth · APIs académicas"| EXT
